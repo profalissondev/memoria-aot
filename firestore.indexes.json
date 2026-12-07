@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "ranking",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "tempo", "order": "ASCENDING" },
+        { "fieldPath": "jogadas", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

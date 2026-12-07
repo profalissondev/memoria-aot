@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória – Shingeki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Jogo da Memória – Shingeki</h1>
+    <p class="subtitulo">Encontre os pares antes que as muralhas caiam.</p>
+  </header>
+
+  <main class="layout">
+    <section class="area-jogo">
+      <div class="painel">
+        <div class="stat">
+          <span class="stat-rotulo">Jogadas</span>
+          <span class="stat-valor" id="jogadas">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-rotulo">Tempo</span>
+          <span class="stat-valor" id="tempo">00:00</span>
+        </div>
+        <button type="button" class="botao" id="btn-reiniciar">Reiniciar</button>
+      </div>
+
+      <div class="tabuleiro" id="tabuleiro" aria-label="Tabuleiro do jogo da memória"></div>
+    </section>
+
+    <section class="area-ranking">
+      <h2>Top 10 – Tropa de Exploração</h2>
+      <table class="ranking">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Tempo</th>
+            <th>Jogadas</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-corpo">
+          <tr><td colspan="4" class="ranking-msg">Carregando…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 id="modal-titulo">Vitória, soldado!</h2>
+      <p id="modal-resumo"></p>
+      <form id="form-nome" autocomplete="off">
+        <label for="input-nome">Seu nome</label>
+        <input type="text" id="input-nome" maxlength="20" required placeholder="Ex.: Recruta 104">
+        <p class="modal-erro" id="modal-erro" hidden></p>
+        <div class="modal-acoes">
+          <button type="button" class="botao botao-secundario" id="btn-pular">Pular</button>
+          <button type="submit" class="botao" id="btn-salvar">Salvar pontuação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
